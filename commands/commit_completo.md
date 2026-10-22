@@ -18,7 +18,7 @@ Execute os passos abaixo, em ordem, sem pular etapas:
    - Se o arquivo não existir, estiver vazio/só whitespace, ou não estiver no stage: prossiga.
 
 3. **Gerar a descrição do commit**
-   - Siga exatamente as instruções do comando `/descricao_commit` (ver @descricao_commit.md) para gerar a descrição executiva com base no `git diff --staged` atual.
+   - Siga exatamente as instruções do comando `/descricao_commit` (arquivo `~/CursorRulesSkills/commands/descricao_commit.md`) para gerar a descrição executiva com base no `git diff --staged` atual.
    - Não invente informação que não esteja no diff.
 
 4. **Confirmação obrigatória**
