@@ -129,6 +129,21 @@ git log --reverse --no-merges
 
 ---
 
+# Ocorrência do hotfix (projetos com `docs/project_docs/ocorrencias/`)
+
+Applies only when the repository has `docs/project_docs/ocorrencias/` and the branch is `hotfix/*`.
+
+1. Find the occurrence records for the branch (read-only):
+
+```bash
+rg -lF "<branch>" docs/project_docs/ocorrencias/
+```
+
+2. If found: read them and use **Sintoma**, **Impacto**, **Causa raiz** and **Correção aplicada** as the primary source for the Executive Summary and Release Notes (still translated to business language, without classes/tables). List the occurrence file(s) in TECHNICAL DATA under `Ocorrência:`. If any occurrence still has status `Aberta` or empty Causa raiz / Correção aplicada / Rollback, add it to Risks / Attention Points.
+3. If not found: show an explicit alert to the user BEFORE the documentation: "Nenhuma ocorrência em `docs/project_docs/ocorrencias/` referencia `<branch>`. Todo hotfix deve ter ocorrência (convencoes.md seção 9). Use `/registrar-ocorrencia`." Add the unchecked item `[ ] Ocorrência registrada` to the CHECKLIST. Then generate the documentation normally from Git data. This is an alert, not a blocker.
+
+---
+
 # Data Collection
 
 Automatically collect:
@@ -326,6 +341,8 @@ Repository: <url>
 
 Latest Commit: <hash>
 
+Ocorrência: <docs/project_docs/ocorrencias/<arquivo>.md (hotfix only; omit if not applicable)>
+
 Commit Link:
 
 <link>
@@ -371,6 +388,7 @@ Risks / Attention Points:
 * [ ] Commits versioned
 * [ ] Branch synchronized
 * [ ] Evidence generated
+* [ ] Ocorrência registrada (hotfix only, when `docs/project_docs/ocorrencias/` exists)
 
 ---
 

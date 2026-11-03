@@ -17,6 +17,13 @@ Execute os passos abaixo, em ordem, sem pular etapas:
      - Notifique o usuário de forma explícita: o commit foi abortado porque `.alerta.txt` está preenchido e staged; esvazie o arquivo (ou retire-o do stage) e rode o comando de novo.
    - Se o arquivo não existir, estiver vazio/só whitespace, ou não estiver no stage: prossiga.
 
+2.1. **Alerta — ocorrência de hotfix (não bloqueia)**
+   - Só se aplica quando o repositório tem a pasta `docs/project_docs/ocorrencias/` e o branch atual (`git branch --show-current`) começa com `hotfix/`.
+   - Procure o branch nas ocorrências, incluindo arquivos staged ainda não commitados:
+     - `rg -lF "<branch>" docs/project_docs/ocorrencias/`
+   - Sem resultado: avise o usuário de forma explícita, **antes** de mostrar a mensagem de commit: "Nenhuma ocorrência em `docs/project_docs/ocorrencias/` referencia `<branch>`. Todo hotfix deve ter ocorrência (convencoes.md seção 9). Use `/registrar-ocorrencia`." Depois prossiga normalmente.
+   - Com resultado: liste os arquivos encontrados e o **Status** de cada um. Se o status for `Aberta`, lembre que causa raiz, correção, arquivos e rollback devem estar preenchidos antes do merge na `master`. Prossiga.
+
 3. **Gerar a descrição do commit**
    - Siga exatamente as instruções do comando `/descricao_commit` (arquivo `~/CursorRulesSkills/commands/descricao_commit.md`) para gerar a descrição executiva com base no `git diff --staged` atual.
    - Não invente informação que não esteja no diff.
