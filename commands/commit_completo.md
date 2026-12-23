@@ -1,8 +1,10 @@
 ---
-description: Stage dos arquivos, gera descrição via /descricao_commit e faz o commit (com confirmação). Aborta se .alerta.txt estiver preenchido e staged.
+description: Stage dos arquivos, gera descrição via /descricao_commit e faz o commit (com confirmação). Com '+ push', dispensa a confirmação e faz commit e push. Aborta se .alerta.txt estiver preenchido e staged.
 ---
 
 Execute os passos abaixo, em ordem, sem pular etapas:
+
+**Modo `+ push`:** vale somente quando o usuário escrever `+ push` na mensagem que aciona este comando. Nesse modo, a mensagem de commit gerada já está aceita: siga até o fim, com commit e push, sem pedir confirmação. A regra dura do `.alerta.txt` (passo 2) continua valendo e aborta tudo, inclusive o push. O `+ push` vale só para aquela execução e não faz parte da descrição do commit.
 
 1. **Stage dos arquivos**
    - Rode `git status` para ver o que está modificado.
@@ -28,17 +30,24 @@ Execute os passos abaixo, em ordem, sem pular etapas:
    - Siga exatamente as instruções do comando `/descricao_commit` (arquivo `~/CursorRulesSkills/commands/descricao_commit.md`) para gerar a descrição executiva com base no `git diff --staged` atual.
    - Não invente informação que não esteja no diff.
 
-4. **Confirmação obrigatória**
+4. **Confirmação obrigatória (exceto no modo `+ push`)**
+   - No modo `+ push`: mostre a mensagem completa, não pergunte nada e vá direto para o passo 5. Os itens abaixo valem só para o modo normal.
    - Mostre ao usuário a mensagem de commit completa (título + corpo) gerada no passo anterior.
    - Pergunte explicitamente: "Posso commitar com essa mensagem?"
    - **NÃO execute `git commit` até receber uma confirmação clara do usuário** (ex: "sim", "pode", "confirmado").
    - Se o usuário pedir ajustes na mensagem, refaça o texto e pergunte novamente antes de prosseguir.
 
 5. **Commit**
-   - Somente após confirmação, rode:
+   - Somente após confirmação (ou direto, no modo `+ push`), rode:
 ```bash
      git commit -m "<título gerado>" -m "<corpo gerado>"
 ```
 
-6. **Confirmação final**
+6. **Push (somente no modo `+ push`)**
+   - Só execute se o commit do passo 5 tiver sido criado com sucesso.
+   - Envie apenas o branch atual: `git push`. Se ele ainda não tiver upstream, use `git push -u origin <branch atual>`.
+   - **Nunca** use `--force` nem faça pull, merge ou rebase por conta própria. Se o push for rejeitado, pare, mostre o erro e informe que o commit ficou só no repositório local.
+
+7. **Confirmação final**
    - Rode `git log -1 --stat` e mostre o resumo do commit criado.
+   - No modo `+ push`, informe também o remoto e o branch enviados, ou que o push falhou.
