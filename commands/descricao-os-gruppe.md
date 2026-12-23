@@ -1,3 +1,7 @@
+---
+description: Gera a descrição da OS de um commit específico (o último ou o hash informado). Para o descritivo das atividades do dia, use /os-dia.
+---
+
 # descricao-os-gruppe
 
 # Documentação Executiva da OS + Estrutura Técnica Git

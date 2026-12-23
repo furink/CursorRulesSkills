@@ -10,6 +10,7 @@ Rules, commands e skills pessoais do Cursor, versionados neste repositório.
 - `/gerar-pdf` — Markdown → PDF A4 no layout navy (skill `skills/gerar-pdf/`)
 - `/gerar-word` — Markdown → Word A4 no layout navy (skill `skills/gerar-word/`)
 - `/gerar-xlsx` — CSV (ou tabelas Markdown) → Excel navy, zebrado, Legenda (skill `skills/gerar-xlsx/`)
+- `/os-dia` — descritivo das atividades do dia para a ordem de serviço (skill `skills/os-dia/`)
 
 ## Como editar
 
